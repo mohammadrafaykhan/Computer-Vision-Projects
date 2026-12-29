@@ -38,7 +38,7 @@ def display_world(world_size, position, landmarks=None):
     
     # Draw landmarks if they exists
     if(landmarks is not None):
-        # loop through all path indices and draw a dot (unless it's at the car's location)
+        # skip a landmark at the robot's position
         for pos in landmarks:
             if(pos != position):
                 ax.text(pos[0], pos[1], 'x', ha='center', va='center', color='purple', fontsize=20)

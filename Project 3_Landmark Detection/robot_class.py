@@ -2,8 +2,6 @@ from math import *
 import random
 
 
-### ------------------------------------- ###
-# Below, is the robot class
 #
 # This robot lives in 2D, x-y space, and its motion is
 # pointed in a random direction, initially.
@@ -36,7 +34,7 @@ class robot:
         self.num_landmarks = 0
     
     
-    # returns a positive, random float
+    # random float in [-1, 1), used to scale the noise
     def rand(self):
         return random.random() * 2.0 - 1.0
     
@@ -61,34 +59,13 @@ class robot:
     # --------
     # sense: returns x- and y- distances to landmarks within visibility range
     #        because not all landmarks may be in this range, the list of measurements
-    #        is of variable length. Set measurement_range to -1 if you want all
-    #        landmarks to be visible at all times
+    #        is of variable length
     #
     
-    ## TODO: paste your complete the sense function, here
-    ## make sure the indentation of the code is correct
     def sense(self):
-        ''' This function does not take in any parameters, instead it references internal variables
-            (such as self.landamrks) to measure the distance between the robot and any landmarks
-            that the robot can see (that are within its measurement range).
-            This function returns a list of landmark indices, and the measured distances (dx, dy)
-            between the robot's position and said landmarks.
-            This function should account for measurement_noise and measurement_range.
-            One item in the returned list should be in the form: [landmark_index, dx, dy].
-            '''
+        '''Return [landmark_index, dx, dy] for each landmark in range, with measurement noise added.'''
         measurements = []
 
-        ## TODO: iterate through all of the landmarks in a world
-        
-        ## TODO: For each landmark
-        ## 1. compute dx and dy, the distances between the robot and the landmark
-        ## 2. account for measurement noise by *adding* a noise component to dx and dy
-        ##    - The noise component should be a random value between [-1.0, 1.0)*measurement_noise
-        ##    - Feel free to use the function self.rand() to help calculate this noise component
-        ## 3. If either of the distances, dx or dy, fall outside of the internal var, measurement_range
-        ##    then we cannot record them; if they do fall in the range, then add them to the measurements list
-        ##    as list.append([index, dx, dy]), this format is important for data creation done later
-        
         for i, lm in enumerate(self.landmarks):
             dx, dy = lm[0] - self.x , lm[1] - self.y
             dx += self.rand() * self.measurement_noise
@@ -96,7 +73,6 @@ class robot:
             if (dx**2 + dy**2 <= self.measurement_range**2):
                 measurements.append([i, dx, dy])           
         
-        ## TODO: return the final, complete list of measurements
         return measurements
 
 
@@ -115,7 +91,3 @@ class robot:
     # called when print(robot) is called; prints the robot's location
     def __repr__(self):
         return 'Robot: [x=%.5f y=%.5f]'  % (self.x, self.y)
-
-
-
-####### END robot class #######
